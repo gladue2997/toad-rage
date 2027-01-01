@@ -20,7 +20,7 @@ You can also download `index.html` and open it in a browser. There is nothing to
 
 - Fill all five desks to reach the next world: suburbia, a sushi bar, a graveyard, outer space, then hell. After that they repeat, faster.
 - Hitting the wall or a taken desk costs a life. So does landing on a gator at a desk.
-- Stand near a fly to eat it. Flies unlock new toads.
+- Stand near a fly to eat it. Flies unlock new toads. Gus and Linda are free from the start.
 - A hard hat saves you from one hit in traffic.
 
 Best score and unlocked toads are saved on your device.
