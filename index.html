@@ -58,7 +58,7 @@ h1 span{display:block}h1 span+span{color:#ff5340}
   <div><h1 class="ink"><span>Toad</span><span>Rage</span></h1><p class="ink">Five toads. Five desks.</p></div>
   <div>
     <div id="pick"><button id="prev" aria-label="Previous toad">◀</button><div id="who"></div><button id="next" aria-label="Next toad">▶</button></div>
-    <p class="ink blink">Tap to hop</p><p class="ink" style="margin-top:6px">Swipe to dodge</p>
+    <p class="ink blink">Tap to start</p><p class="ink" style="margin-top:6px">Swipe to dodge</p>
   </div>
 </div>
 <div id="over"><div id="yell" class="ink" role="alert"></div>
@@ -413,7 +413,7 @@ function size(){const w=innerWidth,h=innerHeight,d=Math.min(4,devicePixelRatio||
 addEventListener('resize',size);size();amb=Array.from({length:16},()=>({x:rnd(),y:rnd()}));
 
 /* ---------- controls: tap = forward, swipe = any way, keys too ---------- */
-function act(d){audio();if(mode==='title'){if(!open(sel)){sfx.bump();return}begin();hop(d)}else if(mode==='play')hop(d);else if(mode==='dead'&&dead.ready){lives>0?respawn():begin()}}
+function act(d){audio();if(mode==='title'){if(!open(sel)){sfx.bump();return}begin()}else if(mode==='play')hop(d);else if(mode==='dead'&&dead.ready){lives>0?respawn():begin()}}
 let pt=null;
 addEventListener('pointerdown',e=>{if(e.target.closest('button,#card'))return;audio();pt={id:e.pointerId,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(!pt||e.pointerId!==pt.id||pt.done)return;const x=e.clientX-pt.x,y=e.clientY-pt.y;if(Math.hypot(x,y)>22){pt.done=1;act(Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up'))}});
