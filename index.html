@@ -42,6 +42,7 @@ h1 span{display:block}h1 span+span{color:#ff5340}
 #card p{margin:0 0 12px}
 #nums{display:flex;justify-content:space-around;margin-bottom:14px}
 #nums b{display:block;font-size:26px;font-weight:400;line-height:1.5}
+#card{pointer-events:auto}#menu{width:100%;margin-top:10px;border-color:#1a1426}
 #again{background:#ff5340;border-color:#1a1426;width:100%}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 @media(max-height:560px){h1{font-size:40px}#title{padding-top:20px}#over{gap:10px}#yell{font-size:min(9vw,44px)}}
@@ -61,7 +62,7 @@ h1 span{display:block}h1 span+span{color:#ff5340}
   </div>
 </div>
 <div id="over"><div id="yell" class="ink" role="alert"></div>
-  <div id="card"><p id="why"></p><div id="nums"></div><button id="again">Hop again</button></div></div>
+  <div id="card"><p id="why"></p><div id="nums"></div><button id="again">Hop again</button><button id="menu">Main menu</button></div></div>
 <script>
 {
 const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d');
@@ -297,7 +298,7 @@ function die(cause,why){if(mode!=='play')return;mode='dead';const b=biome(),who=
 function respawn(){timers.forEach(clearTimeout);timers=[];$('over').style.display='none';spawn();mode='play'}
 let bt;function banner(a,b){const e=$('banner');e.children[0].textContent=a;e.children[1].textContent=b.replace('Gus',lead());e.style.display='block';clearTimeout(bt);bt=setTimeout(()=>e.style.display='none',1700)}
 function begin(){timers.forEach(clearTimeout);timers=[];fresh();mode='play';$('title').style.display='none';$('over').style.display='none';hud();banner(B[0].n,B[0].s)}
-function toTitle(){fresh();mode='title';$('title').style.display='flex';who();hud()}
+function toTitle(){timers.forEach(clearTimeout);timers=[];$('over').style.display='none';$('banner').style.display='none';fresh();mode='title';$('title').style.display='flex';who();hud()}
 const open=i=>save.flies>=TOADS[i].need;
 let sel=clamp(save.skin|0,0,TOADS.length-1);
 function who(){const t=TOADS[sel],ok=open(sel);if(ok){save.skin=sel;store()}$('who').innerHTML=ok?`${t.n}<small>${t.d}</small>`:`Locked<small>Eat ${t.need-save.flies} more flies</small>`}
@@ -414,7 +415,7 @@ addEventListener('resize',size);size();amb=Array.from({length:16},()=>({x:rnd(),
 /* ---------- controls: tap = forward, swipe = any way, keys too ---------- */
 function act(d){audio();if(mode==='title'){if(!open(sel)){sfx.bump();return}begin();hop(d)}else if(mode==='play')hop(d);else if(mode==='dead'&&dead.ready){lives>0?respawn():begin()}}
 let pt=null;
-addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;audio();pt={id:e.pointerId,x:e.clientX,y:e.clientY}});
+addEventListener('pointerdown',e=>{if(e.target.closest('button,#card'))return;audio();pt={id:e.pointerId,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(!pt||e.pointerId!==pt.id||pt.done)return;const x=e.clientX-pt.x,y=e.clientY-pt.y;if(Math.hypot(x,y)>22){pt.done=1;act(Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up'))}});
 addEventListener('pointerup',e=>{if(!pt||e.pointerId!==pt.id)return;if(!pt.done)act('up');pt=null});
 addEventListener('pointercancel',()=>pt=null);
@@ -423,7 +424,7 @@ const KEYS={ArrowUp:'up',KeyW:'up',Space:'up',Enter:'up',ArrowDown:'down',KeyS:'
 addEventListener('keydown',e=>{if(e.code==='KeyM')return $('mute').click();const d=KEYS[e.code];if(!d||e.repeat)return;if((e.code==='Enter'||e.code==='Space')&&e.target.closest?.('button'))return;e.preventDefault();
   if(mode==='title'&&(d==='left'||d==='right'))return turn(d==='left'?-1:1);act(d)});
 const turn=n=>{audio();sel=ORDER[(ORDER.indexOf(sel)+n+ORDER.length)%ORDER.length];sfx.hop();who()};
-$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('again').onclick=e=>{e.currentTarget.blur();act('up')};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('menu').onclick=e=>{e.currentTarget.blur();audio();sfx.hop();toTitle()};$('again').onclick=e=>{e.currentTarget.blur();act('up')};
 const mu=()=>{$('mute').style.textDecoration=save.mute?'line-through':'none';$('mute').style.opacity=save.mute?.6:1;$('mute').setAttribute('aria-label',save.mute?'Turn sound on':'Mute sound')};
 $('mute').onclick=e=>{audio();save.mute=!save.mute;store();mu();if(out)out.gain.value=save.mute?0:.6;e.currentTarget.blur()};mu();
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
